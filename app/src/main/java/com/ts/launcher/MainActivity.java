@@ -12,21 +12,14 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         try {
-            Intent intent = getPackageManager()
-                .getLaunchIntentForPackage("com.tvcleanzer.launcher");
-
-            if (intent != null) {
-                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                startActivity(intent);
-            } else {
-                Toast.makeText(this,
-                    "TVCleanzer not found",
-                    Toast.LENGTH_LONG).show();
-            }
+            Intent intent = new Intent();
+            intent.setClassName(
+                "com.tvcleanzer.launcher",
+                "com.tvcleanzer.launcher.HomeActivity"
+            );
+            startActivity(intent);
         } catch (Exception e) {
-            Toast.makeText(this,
-                e.toString(),
-                Toast.LENGTH_LONG).show();
+            Toast.makeText(this, e.toString(), Toast.LENGTH_LONG).show();
         }
 
         finish();
